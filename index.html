@@ -401,7 +401,7 @@
               oscillator.type = "sine";
               oscillator.frequency.setValueAtTime(frequency, noteStart);
               volume.gain.setValueAtTime(0.0001, noteStart);
-              volume.gain.exponentialRampToValueAtTime(0.12, noteStart + 0.02);
+              volume.gain.exponentialRampToValueAtTime(0.3, noteStart + 0.02);
               volume.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.14);
               oscillator.connect(volume);
               volume.connect(answerAudioContext.destination);
