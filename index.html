@@ -374,12 +374,53 @@
       let playerName = "";
       let activePlayer = "";
       let gameMode = "solo";
+      let answerAudioContext;
 
       const format = (number) => numberFormat.format(number);
       const totalQuestionCount = () =>
         gameMode === "challenge"
           ? challengeQuestionsPerPlayer * players.length
           : soloQuestionCount;
+
+      function playAnswerSound(isCorrect) {
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextConstructor) {
+          console.error("Answer sound unavailable: Web Audio API is not supported.");
+          return;
+        }
+
+        try {
+          if (!answerAudioContext) answerAudioContext = new AudioContextConstructor();
+          const notes = isCorrect ? [659, 880] : [330, 262];
+          const play = () => {
+            const startTime = answerAudioContext.currentTime + 0.02;
+            notes.forEach((frequency, index) => {
+              const noteStart = startTime + index * 0.15;
+              const oscillator = answerAudioContext.createOscillator();
+              const volume = answerAudioContext.createGain();
+              oscillator.type = "sine";
+              oscillator.frequency.setValueAtTime(frequency, noteStart);
+              volume.gain.setValueAtTime(0.0001, noteStart);
+              volume.gain.exponentialRampToValueAtTime(0.12, noteStart + 0.02);
+              volume.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.14);
+              oscillator.connect(volume);
+              volume.connect(answerAudioContext.destination);
+              oscillator.start(noteStart);
+              oscillator.stop(noteStart + 0.15);
+            });
+          };
+
+          if (answerAudioContext.state === "suspended") {
+            answerAudioContext.resume().then(play).catch((error) => {
+              console.error("Could not resume answer audio:", error);
+            });
+          } else {
+            play();
+          }
+        } catch (error) {
+          console.error("Could not play answer audio:", error);
+        }
+      }
 
       function updateScoreLabel() {
         const label = gameMode === "challenge"
@@ -497,10 +538,12 @@
         if (choice === currentAnswer) {
           scores[activePlayer] += 1;
           button.classList.add("correct");
+          playAnswerSound(true);
           feedbackElement.textContent = `إجابة صحيحة يا ${activePlayer}! أحسنت 🌟`;
           feedbackElement.classList.add("good");
         } else {
           button.classList.add("wrong");
+          playAnswerSound(false);
           feedbackElement.textContent =
             `${activePlayer}، الإجابة الصحيحة هي ${format(currentAnswer)}. حاولي في السؤال التالي!`;
           feedbackElement.classList.add("try");
