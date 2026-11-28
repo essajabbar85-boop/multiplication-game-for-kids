@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <title>رحلة جدول الضرب</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Tahoma", "Arial", sans-serif;
+      background: #f4efff;
+      color: #302c59;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 12% 14%, rgba(255, 221, 157, .9), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(167, 216, 255, .86), transparent 35%),
+        radial-gradient(ellipse at 76% 92%, rgba(226, 190, 255, .76), transparent 37%),
+        linear-gradient(135deg, #fff8eb 0%, #edf5ff 52%, #f8edff 100%);
+      background-attachment: fixed;
+    }
+
+    button { font: inherit; }
+
+    .app {
+      width: min(100%, 760px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .82);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .56);
+      box-shadow: 0 24px 70px rgba(67, 63, 131, .2), inset 0 1px 0 rgba(255, 255, 255, .85);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      backdrop-filter: blur(24px) saturate(155%);
+    }
+
+    header {
+      padding: 26px 24px 22px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(125deg, rgba(91, 83, 221, .84), rgba(151, 111, 240, .76));
+      border-bottom: 1px solid rgba(255, 255, 255, .34);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .mascot {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      place-items: center;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 255, 255, .52);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 8px 22px rgba(43, 35, 122, .16);
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    h1 { margin: 12px 0 6px; font-size: clamp(25px, 5vw, 36px); text-shadow: 0 2px 12px rgba(51, 42, 127, .22); }
+    header p { margin: 0; color: #f3efff; font-size: 16px; }
+
+    main { padding: clamp(18px, 5vw, 34px); }
+    .screen[hidden] { display: none; }
+    .intro { margin: 0 0 18px; text-align: center; font-size: 20px; font-weight: 700; }
+    .welcome-copy { margin: -4px 0 20px; text-align: center; color: #5d5a78; font-size: 17px; }
+    .name-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .name-button {
+      min-height: 76px;
+      border: 1px solid rgba(255, 255, 255, .82);
+      border-radius: 20px;
+      color: #5146aa;
+      background: rgba(255, 255, 255, .42);
+      box-shadow: 0 8px 20px rgba(90, 77, 165, .1), inset 0 1px 0 rgba(255, 255, 255, .86);
+      font-size: 23px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .18s, background .18s, box-shadow .18s;
+    }
+
+    .name-button:hover { transform: translateY(-2px); }
+    .name-button:nth-child(1)[aria-pressed="true"] {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(239, 112, 166, .92), rgba(187, 111, 222, .92));
+      box-shadow: 0 9px 22px rgba(201, 95, 169, .26), inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+    .name-button:nth-child(2)[aria-pressed="true"] {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(80, 153, 222, .94), rgba(111, 127, 231, .92));
+      box-shadow: 0 9px 22px rgba(85, 127, 209, .26), inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+    .table-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .table-button {
+      min-height: 58px;
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 16px;
+      color: #5146aa;
+      background: rgba(255, 255, 255, .48);
+      box-shadow: 0 6px 16px rgba(80, 72, 145, .09), inset 0 1px 0 rgba(255, 255, 255, .9);
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .18s, background .18s, box-shadow .18s;
+    }
+
+    .table-button:hover { transform: translateY(-2px); }
+    .table-button[aria-pressed="true"] {
+      border-color: rgba(255, 255, 255, .64);
+      color: #fff;
+      background: linear-gradient(135deg, #7468e8, #9d78ed);
+      box-shadow: 0 8px 20px rgba(107, 92, 211, .3), inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+
+    .primary, .secondary {
+      min-height: 54px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .primary {
+      border: 1px solid rgba(255, 255, 255, .6);
+      color: #fff;
+      background: linear-gradient(135deg, #ff9a57, #f47789);
+      box-shadow: 0 7px 18px rgba(226, 111, 105, .28), inset 0 1px 0 rgba(255, 255, 255, .44);
+      transition: transform .18s, box-shadow .18s, filter .18s;
+    }
+    .primary:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 10px 22px rgba(226, 111, 105, .32), inset 0 1px 0 rgba(255, 255, 255, .5); }
+    .primary:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+    .secondary {
+      border: 1px solid rgba(255, 255, 255, .8);
+      color: #5146a7;
+      background: rgba(255, 255, 255, .46);
+      box-shadow: 0 6px 16px rgba(80, 72, 145, .09), inset 0 1px 0 rgba(255, 255, 255, .84);
+      transition: transform .18s, background .18s, box-shadow .18s;
+    }
+    .secondary:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .72); }
+    .start-row { display: flex; justify-content: center; margin-top: 24px; }
+    .challenge-row { display: flex; justify-content: center; margin-top: 14px; }
+    button:focus-visible { outline: 4px solid #ffce58; outline-offset: 3px; }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: #55516f;
+      font-weight: 700;
+    }
+
+    .quiz-top span {
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72);
+    }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .48);
+      box-shadow: inset 0 2px 4px rgba(70, 65, 130, .08);
+    }
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #61d9bb, #78c4f6);
+      box-shadow: 0 0 12px rgba(85, 205, 190, .4);
+      transition: width .25s;
+    }
+    .question {
+      margin: 24px 0;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .84);
+      border-radius: 22px;
+      text-align: center;
+      color: #3a347b;
+      background: rgba(255, 255, 255, .35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+      font-size: clamp(38px, 10vw, 62px);
+      font-weight: 900;
+      direction: ltr;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .answer {
+      min-height: 72px;
+      border: 1px solid rgba(255, 255, 255, .88);
+      border-radius: 18px;
+      color: #3d3a68;
+      background: rgba(255, 255, 255, .52);
+      box-shadow: 0 7px 18px rgba(80, 72, 145, .09), inset 0 1px 0 rgba(255, 255, 255, .92);
+      font-size: 28px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .16s, background .16s, box-shadow .16s;
+    }
+
+    .answer:hover:not(:disabled) { transform: translateY(-2px); background: rgba(255, 255, 255, .82); box-shadow: 0 10px 22px rgba(80, 72, 145, .14); }
+    .answer:disabled { cursor: default; }
+    .answer.correct { border-color: rgba(94, 210, 163, .76); color: #17684d; background: rgba(196, 255, 228, .86); }
+    .answer.wrong { border-color: rgba(243, 117, 139, .74); color: #96384b; background: rgba(255, 218, 226, .9); }
+    .feedback { min-height: 32px; margin: 15px 0 4px; text-align: center; font-size: 19px; font-weight: 800; }
+    .feedback.good { color: #187b58; }
+    .feedback.try { color: #a9484f; }
+    .next-row { display: flex; justify-content: center; margin-top: 14px; }
+    .result { text-align: center; }
+    .result-emoji { display: inline-block; font-size: 64px; animation: bob 2.4s ease-in-out infinite; }
+    .result h2 { margin: 8px 0; font-size: 30px; }
+    .result p { margin: 8px 0 22px; color: #55516f; font-size: 20px; }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 520px) {
+      .table-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .table-button { min-height: 54px; }
+      .app { border-radius: 22px; }
+      header { padding: 22px 16px 18px; }
+      .answers { gap: 9px; }
+      .answer { min-height: 66px; }
+    }
+
+    @media (min-width: 900px) and (min-height: 650px) {
+      main { padding: 38px 48px; }
+      .table-grid { gap: 12px; }
+      .table-button { min-height: 66px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="mascot" aria-hidden="true">🦉</div>
+      <h1>رحلة جدول الضرب</h1>
+      <p>تعلّم، فكّر، واجمع النجوم!</p>
+    </header>
+
+    <main>
+      <section id="welcome-screen" class="screen" aria-labelledby="welcome-title">
+        <h2 id="welcome-title" class="intro">من ستبدأ رحلة الضرب؟</h2>
+        <p class="welcome-copy">اختاري اسمك للدخول إلى اللعبة</p>
+        <div class="name-options" role="group" aria-label="اختيار الاسم">
+          <button id="maria-button" class="name-button" type="button" aria-pressed="false">ماريا 🦋</button>
+          <button id="mayar-button" class="name-button" type="button" aria-pressed="false">ميار 🌸</button>
+        </div>
+        <div class="start-row">
+          <button id="enter-button" class="primary" type="button" disabled>دخول 🚀</button>
+        </div>
+        <div class="challenge-row">
+          <button id="challenge-button" class="secondary" type="button">تحدّي بين ماريا وميار 🏁</button>
+        </div>
+      </section>
+
+      <section id="choose-screen" class="screen" aria-labelledby="choose-title" hidden>
+        <h2 id="choose-title" class="intro">اختاري جدولاً لنتمرّن عليه</h2>
+        <div id="table-grid" class="table-grid" aria-label="جداول الضرب"></div>
+        <div class="start-row">
+          <button id="start-button" class="primary" type="button">هيا نبدأ! 🚀</button>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen" aria-label="سؤال الضرب" hidden>
+        <div class="quiz-top">
+          <span id="question-count"></span>
+          <span id="score-label"></span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="التقدم في التمرين" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="question" class="question" aria-live="polite"></div>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div class="next-row">
+          <button id="next-button" class="primary" type="button" hidden>السؤال التالي ←</button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen result" aria-live="polite" hidden>
+        <div id="result-emoji" class="result-emoji" aria-hidden="true">🌟</div>
+        <h2 id="result-title"></h2>
+        <p id="result-summary"></p>
+        <div class="result-actions">
+          <button id="again-button" class="primary" type="button">نلعب مرة أخرى 🔄</button>
+          <button id="choose-again-button" class="secondary" type="button">اختر جدولاً آخر</button>
+          <button id="change-name-button" class="secondary" type="button">تغيير الاسم</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const questionsPerPlayer = 10;
+      const players = ["ماريا", "ميار"];
+      const numberFormat = new Intl.NumberFormat("ar");
+      const tableGrid = document.getElementById("table-grid");
+      const welcomeScreen = document.getElementById("welcome-screen");
+      const chooseScreen = document.getElementById("choose-screen");
+      const quizScreen = document.getElementById("quiz-screen");
+      const resultScreen = document.getElementById("result-screen");
+      const enterButton = document.getElementById("enter-button");
+      const challengeButton = document.getElementById("challenge-button");
+      const startButton = document.getElementById("start-button");
+      const nextButton = document.getElementById("next-button");
+      const answersElement = document.getElementById("answers");
+      const feedbackElement = document.getElementById("feedback");
+      let selectedTable = 2;
+      let questionNumber = 0;
+      let scores = {};
+      let currentAnswer = 0;
+      let answered = false;
+      let playerName = "";
+      let activePlayer = "";
+      let gameMode = "solo";
+
+      const format = (number) => numberFormat.format(number);
+      const totalQuestionCount = () =>
+        gameMode === "challenge" ? questionsPerPlayer * players.length : questionsPerPlayer;
+
+      function updateScoreLabel() {
+        const label = gameMode === "challenge"
+          ? `${players[0]} ${format(scores[players[0]])} ⭐ · ${players[1]} ${format(scores[players[1]])} ⭐`
+          : `${playerName} · ⭐ ${format(scores[playerName])}`;
+        document.getElementById("score-label").textContent = label;
+      }
+
+      const showScreen = (screen) => {
+        [welcomeScreen, chooseScreen, quizScreen, resultScreen].forEach((item) => {
+          item.hidden = item !== screen;
+        });
+      };
+
+      function selectName(name, button) {
+        playerName = name;
+        document.querySelectorAll(".name-button").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        enterButton.disabled = false;
+      }
+
+      document.getElementById("maria-button").addEventListener("click", (event) => {
+        selectName("ماريا", event.currentTarget);
+      });
+      document.getElementById("mayar-button").addEventListener("click", (event) => {
+        selectName("ميار", event.currentTarget);
+      });
+      enterButton.addEventListener("click", () => {
+        if (!playerName) return;
+        gameMode = "solo";
+        document.getElementById("choose-title").textContent = `أهلاً ${playerName}! اختاري جدولاً لنتمرّن عليه`;
+        showScreen(chooseScreen);
+        startButton.focus();
+      });
+      challengeButton.addEventListener("click", () => {
+        gameMode = "challenge";
+        playerName = "";
+        document.getElementById("choose-title").textContent =
+          "تحدّي ماريا وميار! اختارا جدولاً واحداً";
+        showScreen(chooseScreen);
+        startButton.focus();
+      });
+
+      for (let table = 1; table <= 12; table += 1) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "table-button";
+        button.textContent = format(table);
+        button.setAttribute("aria-label", `جدول ${format(table)}`);
+        button.setAttribute("aria-pressed", String(table === selectedTable));
+        button.addEventListener("click", () => {
+          selectedTable = table;
+          tableGrid.querySelectorAll(".table-button").forEach((item) => {
+            item.setAttribute("aria-pressed", String(item === button));
+          });
+        });
+        tableGrid.appendChild(button);
+      }
+
+      function startQuiz() {
+        questionNumber = 0;
+        scores = { "ماريا": 0, "ميار": 0 };
+        document.querySelector(".progress-track").setAttribute("aria-valuemax", String(totalQuestionCount()));
+        showScreen(quizScreen);
+        showQuestion();
+      }
+
+      function showQuestion() {
+        questionNumber += 1;
+        answered = false;
+        activePlayer = gameMode === "challenge"
+          ? players[(questionNumber - 1) % players.length]
+          : playerName;
+        const multiplier = Math.floor(Math.random() * 12) + 1;
+        currentAnswer = selectedTable * multiplier;
+        document.getElementById("question-count").textContent =
+          gameMode === "challenge"
+            ? `دور ${activePlayer} · ${format(questionNumber)} من ${format(totalQuestionCount())}`
+            : `السؤال ${format(questionNumber)} من ${format(totalQuestionCount())}`;
+        updateScoreLabel();
+        document.getElementById("question").textContent =
+          `${format(selectedTable)} × ${format(multiplier)} = ؟`;
+        feedbackElement.textContent = "";
+        feedbackElement.className = "feedback";
+        nextButton.hidden = true;
+
+        const progress = (questionNumber - 1) / totalQuestionCount() * 100;
+        document.getElementById("progress-bar").style.width = `${progress}%`;
+        document.querySelector(".progress-track").setAttribute("aria-valuenow", String(questionNumber - 1));
+
+        const choices = new Set([currentAnswer]);
+        while (choices.size < 4) {
+          const offset = Math.floor(Math.random() * 11) - 5;
+          const choice = Math.max(1, currentAnswer + (offset === 0 ? 6 : offset));
+          choices.add(choice);
+        }
+
+        answersElement.replaceChildren();
+        [...choices].sort(() => Math.random() - 0.5).forEach((choice) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "answer";
+          button.textContent = format(choice);
+          button.dataset.answer = String(choice);
+          button.addEventListener("click", () => checkAnswer(button, choice));
+          answersElement.appendChild(button);
+        });
+      }
+
+      function checkAnswer(button, choice) {
+        if (answered) return;
+        answered = true;
+        answersElement.querySelectorAll("button").forEach((item) => { item.disabled = true; });
+        if (choice === currentAnswer) {
+          scores[activePlayer] += 1;
+          button.classList.add("correct");
+          feedbackElement.textContent = `إجابة صحيحة يا ${activePlayer}! أحسنت 🌟`;
+          feedbackElement.classList.add("good");
+        } else {
+          button.classList.add("wrong");
+          feedbackElement.textContent =
+            `${activePlayer}، الإجابة الصحيحة هي ${format(currentAnswer)}. حاولي في السؤال التالي!`;
+          feedbackElement.classList.add("try");
+          answersElement.querySelectorAll("button").forEach((item) => {
+            if (Number(item.dataset.answer) === currentAnswer) {
+              item.classList.add("correct");
+            }
+          });
+        }
+        updateScoreLabel();
+        nextButton.textContent =
+          questionNumber === totalQuestionCount() ? "شاهد النتيجة 🎉" : "السؤال التالي ←";
+        nextButton.hidden = false;
+        nextButton.focus();
+      }
+
+      function showResult() {
+        if (gameMode === "challenge") {
+          const winner = scores[players[0]] === scores[players[1]]
+            ? ""
+            : scores[players[0]] > scores[players[1]] ? players[0] : players[1];
+          document.getElementById("result-emoji").textContent = winner ? "🏆" : "🤝";
+          document.getElementById("result-title").textContent =
+            winner ? `الفائزة هي ${winner}! أحسنتِ 🎉` : "تعادل جميل! أحسنتما 🎉";
+          document.getElementById("result-summary").textContent =
+            `${players[0]}: ${format(scores[players[0]])} نقطة · ` +
+            `${players[1]}: ${format(scores[players[1]])} نقطة`;
+          document.getElementById("again-button").textContent = "تحدٍّ جديد 🔄";
+        } else {
+          const score = scores[playerName];
+          document.getElementById("result-emoji").textContent =
+            score === questionsPerPlayer ? "🏆" : score >= 7 ? "🌟" : "💪";
+          document.getElementById("result-title").textContent =
+            score === questionsPerPlayer ? "رائع! إجابات كاملة!" : score >= 7 ? "عمل ممتاز!" : "أحسنت المحاولة!";
+          document.getElementById("result-summary").textContent =
+            `${playerName}، أجبتِ عن ${format(score)} من ${format(questionsPerPlayer)} إجابات صحيحة.`;
+          document.getElementById("again-button").textContent = "نلعب مرة أخرى 🔄";
+        }
+        showScreen(resultScreen);
+        document.getElementById("again-button").focus();
+      }
+
+      startButton.addEventListener("click", startQuiz);
+      nextButton.addEventListener("click", () => {
+        if (questionNumber === totalQuestionCount()) showResult();
+        else showQuestion();
+      });
+      document.getElementById("again-button").addEventListener("click", startQuiz);
+      document.getElementById("choose-again-button").addEventListener("click", () => {
+        showScreen(chooseScreen);
+        startButton.focus();
+      });
+      document.getElementById("change-name-button").addEventListener("click", () => {
+        gameMode = "solo";
+        showScreen(welcomeScreen);
+        const focusTarget = playerName === "ماريا"
+          ? "maria-button"
+          : playerName === "ميار" ? "mayar-button" : "challenge-button";
+        document.getElementById(focusTarget).focus();
+      });
+    })();
+  </script>
+</body>
+</html>
