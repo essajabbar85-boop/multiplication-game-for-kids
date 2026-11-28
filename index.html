@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#d96caf">
   <title>رحلة جدول الضرب</title>
   <style>
     :root {
       color-scheme: light;
       font-family: "Tahoma", "Arial", sans-serif;
-      background: #f4efff;
+      background: #fff1f8;
       color: #302c59;
       font-synthesis: none;
     }
@@ -24,10 +24,10 @@
       display: grid;
       place-items: center;
       background:
-        radial-gradient(ellipse at 12% 14%, rgba(255, 221, 157, .9), transparent 34%),
-        radial-gradient(ellipse at 88% 18%, rgba(167, 216, 255, .86), transparent 35%),
-        radial-gradient(ellipse at 76% 92%, rgba(226, 190, 255, .76), transparent 37%),
-        linear-gradient(135deg, #fff8eb 0%, #edf5ff 52%, #f8edff 100%);
+        radial-gradient(ellipse at 12% 14%, rgba(255, 197, 222, .88), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(208, 190, 255, .86), transparent 35%),
+        radial-gradient(ellipse at 76% 92%, rgba(255, 224, 185, .74), transparent 37%),
+        linear-gradient(135deg, #fff2f8 0%, #f3efff 52%, #fff8f1 100%);
       background-attachment: fixed;
     }
 
@@ -45,14 +45,27 @@
     }
 
     header {
+      position: relative;
       padding: 26px 24px 22px;
       text-align: center;
       color: #fff;
-      background: linear-gradient(125deg, rgba(91, 83, 221, .84), rgba(151, 111, 240, .76));
+      background: linear-gradient(125deg, rgba(218, 104, 170, .88), rgba(140, 105, 220, .84));
       border-bottom: 1px solid rgba(255, 255, 255, .34);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
     }
+
+    header::before, header::after {
+      position: absolute;
+      top: 24px;
+      color: rgba(255, 255, 255, .9);
+      font-size: 30px;
+      text-shadow: 0 3px 12px rgba(89, 49, 125, .22);
+      pointer-events: none;
+    }
+
+    header::before { content: "🦋"; right: clamp(18px, 7vw, 72px); }
+    header::after { content: "✿"; left: clamp(18px, 7vw, 72px); }
 
     .mascot {
       display: grid;
@@ -105,8 +118,8 @@
     }
     .name-button:nth-child(2)[aria-pressed="true"] {
       color: #fff;
-      background: linear-gradient(135deg, rgba(80, 153, 222, .94), rgba(111, 127, 231, .92));
-      box-shadow: 0 9px 22px rgba(85, 127, 209, .26), inset 0 1px 0 rgba(255, 255, 255, .4);
+      background: linear-gradient(135deg, rgba(177, 112, 218, .94), rgba(128, 112, 224, .92));
+      box-shadow: 0 9px 22px rgba(135, 95, 198, .26), inset 0 1px 0 rgba(255, 255, 255, .4);
     }
     .table-grid {
       display: grid;
@@ -132,8 +145,8 @@
     .table-button[aria-pressed="true"] {
       border-color: rgba(255, 255, 255, .64);
       color: #fff;
-      background: linear-gradient(135deg, #7468e8, #9d78ed);
-      box-shadow: 0 8px 20px rgba(107, 92, 211, .3), inset 0 1px 0 rgba(255, 255, 255, .4);
+      background: linear-gradient(135deg, #df73b3, #9474e8);
+      box-shadow: 0 8px 20px rgba(177, 92, 186, .3), inset 0 1px 0 rgba(255, 255, 255, .4);
     }
 
     .primary, .secondary {
@@ -150,11 +163,11 @@
     .primary {
       border: 1px solid rgba(255, 255, 255, .6);
       color: #fff;
-      background: linear-gradient(135deg, #ff9a57, #f47789);
-      box-shadow: 0 7px 18px rgba(226, 111, 105, .28), inset 0 1px 0 rgba(255, 255, 255, .44);
+      background: linear-gradient(135deg, #ef78b5, #a17aea);
+      box-shadow: 0 7px 18px rgba(205, 103, 166, .28), inset 0 1px 0 rgba(255, 255, 255, .44);
       transition: transform .18s, box-shadow .18s, filter .18s;
     }
-    .primary:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 10px 22px rgba(226, 111, 105, .32), inset 0 1px 0 rgba(255, 255, 255, .5); }
+    .primary:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 10px 22px rgba(205, 103, 166, .32), inset 0 1px 0 rgba(255, 255, 255, .5); }
     .primary:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
     .secondary {
       border: 1px solid rgba(255, 255, 255, .8);
@@ -198,8 +211,8 @@
       width: 0;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, #61d9bb, #78c4f6);
-      box-shadow: 0 0 12px rgba(85, 205, 190, .4);
+      background: linear-gradient(90deg, #ef83b8, #a884ed);
+      box-shadow: 0 0 12px rgba(204, 117, 194, .4);
       transition: width .25s;
     }
     .question {
@@ -278,9 +291,9 @@
 <body>
   <div class="app">
     <header>
-      <div class="mascot" aria-hidden="true">🦉</div>
+      <div class="mascot" aria-hidden="true">🎀</div>
       <h1>رحلة جدول الضرب</h1>
-      <p>تعلّم، فكّر، واجمع النجوم!</p>
+      <p>تعلّمي، أجيبي، واجمعي النجوم ✨</p>
     </header>
 
     <main>
@@ -338,7 +351,8 @@
 
   <script>
     (() => {
-      const questionsPerPlayer = 10;
+      const soloQuestionCount = 10;
+      const challengeQuestionsPerPlayer = 1;
       const players = ["ماريا", "ميار"];
       const numberFormat = new Intl.NumberFormat("ar");
       const tableGrid = document.getElementById("table-grid");
@@ -363,7 +377,9 @@
 
       const format = (number) => numberFormat.format(number);
       const totalQuestionCount = () =>
-        gameMode === "challenge" ? questionsPerPlayer * players.length : questionsPerPlayer;
+        gameMode === "challenge"
+          ? challengeQuestionsPerPlayer * players.length
+          : soloQuestionCount;
 
       function updateScoreLabel() {
         const label = gameMode === "challenge"
@@ -403,7 +419,7 @@
         gameMode = "challenge";
         playerName = "";
         document.getElementById("choose-title").textContent =
-          "تحدّي ماريا وميار! اختارا جدولاً واحداً";
+          "تحدّي ماريا وميار! جدول واحد، سؤال لكل واحدة";
         showScreen(chooseScreen);
         startButton.focus();
       });
@@ -516,11 +532,11 @@
         } else {
           const score = scores[playerName];
           document.getElementById("result-emoji").textContent =
-            score === questionsPerPlayer ? "🏆" : score >= 7 ? "🌟" : "💪";
+            score === soloQuestionCount ? "🏆" : score >= 7 ? "🌟" : "💪";
           document.getElementById("result-title").textContent =
-            score === questionsPerPlayer ? "رائع! إجابات كاملة!" : score >= 7 ? "عمل ممتاز!" : "أحسنت المحاولة!";
+            score === soloQuestionCount ? "رائع! إجابات كاملة!" : score >= 7 ? "عمل ممتاز!" : "أحسنت المحاولة!";
           document.getElementById("result-summary").textContent =
-            `${playerName}، أجبتِ عن ${format(score)} من ${format(questionsPerPlayer)} إجابات صحيحة.`;
+            `${playerName}، أجبتِ عن ${format(score)} من ${format(soloQuestionCount)} إجابات صحيحة.`;
           document.getElementById("again-button").textContent = "نلعب مرة أخرى 🔄";
         }
         showScreen(resultScreen);
